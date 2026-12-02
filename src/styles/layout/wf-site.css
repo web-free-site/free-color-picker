@@ -202,6 +202,55 @@
   text-align: center;
 }
 
+.wf-home-seo {
+  max-width: 42rem;
+  margin: 2rem auto 3rem;
+  padding: 0 1.25rem 2rem;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.wf-home-seo h2 {
+  font-size: 1.35rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.wf-home-seo h2:first-child {
+  margin-top: 0;
+}
+
+.wf-home-seo h3 {
+  font-size: 1.05rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.wf-home-seo p,
+.wf-home-seo ol {
+  margin: 0 0 1rem;
+}
+
+.wf-home-seo ol {
+  padding-left: 1.35rem;
+}
+
+.wf-home-seo li {
+  margin-bottom: 0.5rem;
+}
+
+.wf-home-seo code {
+  font-size: 0.88em;
+}
+
+.wf-home-seo a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.wf-home-seo .wf-faq-item {
+  margin-bottom: 1.25rem;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

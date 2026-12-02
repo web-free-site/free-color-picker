@@ -1,3 +1,4 @@
+import { HomeSeoSection } from "../components/HomeSeoSection";
 import { Picker } from "../components/Picker";
 import { PaletteExport } from "../components/PaletteExport";
 
@@ -8,6 +9,7 @@ export function PickerPage() {
         <Picker />
       </form>
       <PaletteExport />
+      <HomeSeoSection />
     </>
   );
 }

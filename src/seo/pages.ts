@@ -1,4 +1,5 @@
 import { SITE } from "../site";
+import { HOME_FAQ } from "./homeSeoData.mjs";
 
 export type SeoPage = {
   path: string;
@@ -16,24 +17,11 @@ export const SEO_PAGES: SeoPage[] = [
     kind: "tool",
     title: "Free Color Picker — HEX, RGB, HSL & OKLCH converter",
     description:
-      "Pick colors online and copy HEX, RGB, HSL, HSV, HWB, or OKLCH. No sign-up — everything runs in your browser.",
-    h1: "Free Color Picker",
+      "Free online color picker: copy HEX, RGB, HSL, HSV, HWB and OKLCH in your browser. No account required.",
+    h1: "Free Color Picker — HEX, RGB, HSL, HSV, HWB & OKLCH Color Codes Online",
     intro:
-      "Choose a color with sliders or paste a code. Copy HEX and RGB in one click. Based on the open-source colorpicker.dev project.",
-    faq: [
-      {
-        q: "Is this color picker free?",
-        a: "Yes. Free Color Picker is free to use with no account. All processing happens in your browser.",
-      },
-      {
-        q: "Which color formats are supported?",
-        a: "You can work with HEX, RGB, HSL, HSV, HWB, and OKLCH, including alpha when your browser supports it.",
-      },
-      {
-        q: "Do you store my colors?",
-        a: "No server uploads. Your chosen color may be saved in local storage on your device for convenience.",
-      },
-    ],
+      "Choose a color with sliders or paste a code. Copy any format in one click, save a local palette, and share colors via the URL hash.",
+    faq: HOME_FAQ,
   },
   {
     path: "/hex-color-picker",

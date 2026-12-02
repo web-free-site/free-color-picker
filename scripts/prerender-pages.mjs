@@ -1,24 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { HOME_FAQ, homeSeoPrerenderHtml } from '../src/seo/homeSeoData.mjs'
 
 const HOST = 'https://free-color-picker.web-free.site'
 const dist = path.resolve('dist')
 const baseHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
-
-const homeFaq = [
-  {
-    q: 'Is this color picker free?',
-    a: 'Yes. Free Color Picker is free to use with no account. All processing happens in your browser.',
-  },
-  {
-    q: 'Which color formats are supported?',
-    a: 'You can work with HEX, RGB, HSL, HSV, HWB, and OKLCH, including alpha when your browser supports it.',
-  },
-  {
-    q: 'Do you store my colors?',
-    a: 'No server uploads. Your chosen color may be saved in local storage on your device for convenience.',
-  },
-]
 
 const pages = [
   {
@@ -156,7 +142,10 @@ function buildPage(page) {
     /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
     `<meta property="og:description" content="${page.description}" />`,
   )
-  const seoBlock = `<section id="seo-prerender" class="seo-prerender"><h1>${page.h1}</h1>${page.snippet}</section>`
+  const isHome = page.path === '/'
+  const seoBlock = isHome
+    ? `<section id="seo-prerender" class="wf-home-seo seo-prerender" aria-label="About this color picker">${homeSeoPrerenderHtml()}</section>`
+    : `<section id="seo-prerender" class="seo-prerender"><h1>${page.h1}</h1>${page.snippet}</section>`
   if (html.includes('id="seo-prerender"')) {
     html = html.replace(/<section id="seo-prerender"[\s\S]*?<\/section>/, seoBlock)
   } else {
@@ -178,11 +167,10 @@ fs.writeFileSync(path.join(dist, 'index.html'), buildPage({
   path: '/',
   title: 'Free Color Picker — HEX, RGB, HSL & OKLCH converter',
   description:
-    'Pick colors online and copy HEX, RGB, HSL, HSV, HWB, or OKLCH. No sign-up — everything runs in your browser.',
-  h1: 'Free Color Picker',
-  snippet:
-    '<p>Choose a color with sliders or paste a code. Copy HEX and RGB in one click. Based on the MIT colorpicker.dev project.</p>',
-  faq: homeFaq,
+    'Free online color picker: copy HEX, RGB, HSL, HSV, HWB and OKLCH in your browser. No account required.',
+  h1: 'Free Color Picker — HEX, RGB, HSL, HSV, HWB & OKLCH Color Codes Online',
+  snippet: '',
+  faq: HOME_FAQ,
 }))
 
 console.log('Prerendered', pages.length + 1, 'route shells from Vite index.html')
