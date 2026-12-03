@@ -7,6 +7,8 @@ const paths = [
   '/hex-color-picker',
   '/color-picker-from-image',
   '/rgb-to-hex',
+  '/how-to-find-the-hex-code-of-a-color-in-an-image',
+  '/how-to-convert-rgb-to-hex',
   '/privacy',
   '/terms',
   '/about',

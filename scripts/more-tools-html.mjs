@@ -26,6 +26,8 @@ export const MORE_TOOLS_BLOCK = `
       <li><a href="/hex-color-picker">HEX color picker</a></li>
       <li><a href="/color-picker-from-image">Color picker from image</a></li>
       <li><a href="/rgb-to-hex">RGB to HEX</a></li>
+      <li><a href="/how-to-find-the-hex-code-of-a-color-in-an-image">HEX from image (how-to)</a></li>
+      <li><a href="/how-to-convert-rgb-to-hex">RGB ↔ HEX (how-to)</a></li>
     </ul></div>
     <div class="wf-mt-cat"><h3>Documents &amp; writing</h3><ul>
       <li><a href="https://free-word-counter.web-free.site/?ref=color-picker">Free Word Counter</a></li>

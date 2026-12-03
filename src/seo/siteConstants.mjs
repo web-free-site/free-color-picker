@@ -1,0 +1,1 @@
+export const SITE_HOST = "https://free-color-picker.web-free.site";

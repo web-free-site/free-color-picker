@@ -14,6 +14,11 @@ function App() {
         <Route path="/hex-color-picker" element={<GuidePage path="/hex-color-picker" />} />
         <Route path="/color-picker-from-image" element={<GuidePage path="/color-picker-from-image" />} />
         <Route path="/rgb-to-hex" element={<GuidePage path="/rgb-to-hex" />} />
+        <Route
+          path="/how-to-find-the-hex-code-of-a-color-in-an-image"
+          element={<GuidePage path="/how-to-find-the-hex-code-of-a-color-in-an-image" />}
+        />
+        <Route path="/how-to-convert-rgb-to-hex" element={<GuidePage path="/how-to-convert-rgb-to-hex" />} />
         <Route path="/privacy" element={<LegalPage kind="privacy" />} />
         <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route path="/about" element={<LegalPage kind="about" />} />

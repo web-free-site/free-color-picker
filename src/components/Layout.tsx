@@ -26,6 +26,8 @@ export const Layout: FC<Props> = ({ children }) => {
           <Link to="/hex-color-picker">HEX guide</Link>
           <Link to="/color-picker-from-image">From image</Link>
           <Link to="/rgb-to-hex">RGB to HEX</Link>
+          <Link to="/how-to-find-the-hex-code-of-a-color-in-an-image">HEX from image</Link>
+          <Link to="/how-to-convert-rgb-to-hex">RGB ↔ HEX how-to</Link>
         </nav>
         {isHome ? <AdSlot slot="homeTop728x90" className="ad-home-top" /> : null}
       </header>

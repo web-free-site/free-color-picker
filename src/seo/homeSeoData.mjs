@@ -64,7 +64,7 @@ export function homeSeoBodyHtml() {
 <p>The picker, converters, and palette run locally in your browser. Image sampling on the image guide page uses a canvas on your device only. We do not require an account to use the tool. Like other pages on this site, analytics or advertising scripts may load according to our <a href="/privacy">privacy policy</a>; those are separate from color processing, which stays on your machine.</p>
 
 <h2>More tools and pages on this site</h2>
-<p>Explore focused guides: <a href="/hex-color-picker">HEX color picker</a>, <a href="/color-picker-from-image">pick a color from an image</a>, and <a href="/rgb-to-hex">RGB to HEX converter</a>. Legal and contact pages include <a href="/about">about</a>, <a href="/terms">terms</a>, and <a href="/contact">contact</a>. Free Color Picker is part of the <a href="https://web-free.site/">web-free.site</a> collection of browser-based tools.</p>
+<p>Explore focused guides: <a href="/hex-color-picker">HEX color picker</a>, <a href="/color-picker-from-image">pick a color from an image</a>, <a href="/rgb-to-hex">RGB to HEX converter</a>, <a href="/how-to-find-the-hex-code-of-a-color-in-an-image">how to find HEX in an image</a>, and <a href="/how-to-convert-rgb-to-hex">how to convert RGB to HEX</a>. Legal and contact pages include <a href="/about">about</a>, <a href="/terms">terms</a>, and <a href="/contact">contact</a>. Free Color Picker is part of the <a href="https://web-free.site/">web-free.site</a> collection of browser-based tools.</p>
 
 <section class="wf-faq" aria-label="Frequently asked questions">
 <h2>Frequently asked questions</h2>

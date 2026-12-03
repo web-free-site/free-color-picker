@@ -1,6 +1,17 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { HOME_FAQ, homeSeoPrerenderHtml } from '../src/seo/homeSeoData.mjs'
+import {
+  HOWTO_HEX_IMAGE_FAQ,
+  HOWTO_HEX_IMAGE_STEPS,
+  howToHexFromImagePrerenderHtml,
+} from '../src/seo/howToHexFromImage.mjs'
+import {
+  HOWTO_RGB_HEX_FAQ,
+  HOWTO_RGB_HEX_STEPS,
+  howToConvertRgbHexPrerenderHtml,
+} from '../src/seo/howToConvertRgbHex.mjs'
+import { buildJsonLdGraph } from '../src/seo/jsonLdGraph.mjs'
 
 const HOST = 'https://free-color-picker.web-free.site'
 const dist = path.resolve('dist')
@@ -9,6 +20,7 @@ const baseHtml = fs.readFileSync(path.join(dist, 'index.html'), 'utf8')
 const pages = [
   {
     path: '/hex-color-picker',
+    kind: 'guide',
     title: 'HEX Color Picker — copy hex codes online',
     description:
       'Free HEX color picker with live preview. Convert between hex, RGB, and HSL without installing software.',
@@ -28,6 +40,7 @@ const pages = [
   },
   {
     path: '/color-picker-from-image',
+    kind: 'guide',
     title: 'Color Picker from Image — sample colors locally',
     description:
       'Upload an image and click to pick a pixel color. Get HEX and RGB in the browser — no upload to a server.',
@@ -47,6 +60,7 @@ const pages = [
   },
   {
     path: '/rgb-to-hex',
+    kind: 'guide',
     title: 'RGB to HEX Converter — free online',
     description:
       'Convert RGB values to hexadecimal color codes and copy the result. Free browser tool with live preview.',
@@ -65,7 +79,30 @@ const pages = [
     ],
   },
   {
+    path: '/how-to-find-the-hex-code-of-a-color-in-an-image',
+    kind: 'guide',
+    title: 'How to Find the HEX Code of a Color in an Image',
+    description:
+      'Learn to sample a pixel from a photo in your browser and copy the exact HEX code. No upload—local canvas sampling with Free Color Picker.',
+    h1: 'How to find the HEX code of a color in an image',
+    longFormHtml: howToHexFromImagePrerenderHtml(),
+    faq: HOWTO_HEX_IMAGE_FAQ,
+    howToSteps: HOWTO_HEX_IMAGE_STEPS,
+  },
+  {
+    path: '/how-to-convert-rgb-to-hex',
+    kind: 'guide',
+    title: 'How to Convert RGB to HEX (and HEX to RGB)',
+    description:
+      'Step-by-step guide to converting RGB values to hexadecimal and back with a free browser color picker. Paste, slide, or type—copy codes instantly.',
+    h1: 'How to convert RGB to HEX (and HEX to RGB)',
+    longFormHtml: howToConvertRgbHexPrerenderHtml(),
+    faq: HOWTO_RGB_HEX_FAQ,
+    howToSteps: HOWTO_RGB_HEX_STEPS,
+  },
+  {
     path: '/privacy',
+    kind: 'legal',
     title: 'Privacy Policy — Free Color Picker',
     description: 'How Free Color Picker handles data, ads, and analytics on web-free.site.',
     h1: 'Privacy policy',
@@ -73,6 +110,7 @@ const pages = [
   },
   {
     path: '/terms',
+    kind: 'legal',
     title: 'Terms of Use — Free Color Picker',
     description: 'Terms for using the Free Color Picker tool and related pages.',
     h1: 'Terms of use',
@@ -80,6 +118,7 @@ const pages = [
   },
   {
     path: '/about',
+    kind: 'legal',
     title: 'About — Free Color Picker',
     description: 'About Free Color Picker, the MIT open-source base, and web-free.site.',
     h1: 'About Free Color Picker',
@@ -88,6 +127,7 @@ const pages = [
   },
   {
     path: '/contact',
+    kind: 'legal',
     title: 'Contact — Free Color Picker',
     description: 'Contact the Free Color Picker maintainers.',
     h1: 'Contact',
@@ -96,29 +136,7 @@ const pages = [
 ]
 
 function jsonLdScript(page) {
-  const url = page.path === '/' ? `${HOST}/` : `${HOST}${page.path}`
-  const graph = [
-    {
-      '@type': 'WebApplication',
-      name: 'Free Color Picker',
-      url,
-      applicationCategory: 'DesignApplication',
-      operatingSystem: 'Any',
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      inLanguage: 'en',
-    },
-  ]
-  if (page.faq?.length) {
-    graph.push({
-      '@type': 'FAQPage',
-      mainEntity: page.faq.map((f) => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    })
-  }
-  const data = { '@context': 'https://schema.org', '@graph': graph }
+  const data = buildJsonLdGraph(page)
   return `<script type="application/ld+json">${JSON.stringify(data)}</script>`
 }
 
@@ -143,9 +161,12 @@ function buildPage(page) {
     `<meta property="og:description" content="${page.description}" />`,
   )
   const isHome = page.path === '/'
+  const isLongGuide = Boolean(page.longFormHtml)
   const seoBlock = isHome
     ? `<section id="seo-prerender" class="wf-home-seo seo-prerender" aria-label="About this color picker">${homeSeoPrerenderHtml()}</section>`
-    : `<section id="seo-prerender" class="seo-prerender"><h1>${page.h1}</h1>${page.snippet}</section>`
+    : isLongGuide
+      ? `<section id="seo-prerender" class="wf-home-seo seo-prerender" aria-label="Guide">${page.longFormHtml}</section>`
+      : `<section id="seo-prerender" class="seo-prerender"><h1>${page.h1}</h1>${page.snippet}</section>`
   if (html.includes('id="seo-prerender"')) {
     html = html.replace(/<section id="seo-prerender"[\s\S]*?<\/section>/, seoBlock)
   } else {

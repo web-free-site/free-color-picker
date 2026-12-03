@@ -1,5 +1,15 @@
 import { SITE } from "../site";
 import { HOME_FAQ } from "./homeSeoData.mjs";
+import {
+  HOWTO_HEX_IMAGE_FAQ,
+  HOWTO_HEX_IMAGE_H1,
+  HOWTO_HEX_IMAGE_STEPS,
+} from "./howToHexFromImage.mjs";
+import {
+  HOWTO_RGB_HEX_FAQ,
+  HOWTO_RGB_HEX_H1,
+  HOWTO_RGB_HEX_STEPS,
+} from "./howToConvertRgbHex.mjs";
 
 export type SeoPage = {
   path: string;
@@ -8,6 +18,7 @@ export type SeoPage = {
   h1: string;
   intro: string;
   faq: { q: string; a: string }[];
+  howToSteps?: { name: string; text: string }[];
   kind: "tool" | "guide" | "legal";
 };
 
@@ -82,6 +93,30 @@ export const SEO_PAGES: SeoPage[] = [
         a: "Eight-digit hex (#RRGGBBAA) is available when you use RGBA or adjust the alpha slider.",
       },
     ],
+  },
+  {
+    path: "/how-to-find-the-hex-code-of-a-color-in-an-image",
+    kind: "guide",
+    title: "How to Find the HEX Code of a Color in an Image",
+    description:
+      "Learn to sample a pixel from a photo in your browser and copy the exact HEX code. No upload—local canvas sampling with Free Color Picker.",
+    h1: HOWTO_HEX_IMAGE_H1,
+    intro:
+      "Upload an image on your device, click any pixel, and copy the HEX value that syncs with the full color picker—RGB, HSL, and more.",
+    faq: HOWTO_HEX_IMAGE_FAQ,
+    howToSteps: HOWTO_HEX_IMAGE_STEPS,
+  },
+  {
+    path: "/how-to-convert-rgb-to-hex",
+    kind: "guide",
+    title: "How to Convert RGB to HEX (and HEX to RGB)",
+    description:
+      "Step-by-step guide to converting RGB values to hexadecimal and back with a free browser color picker. Paste, slide, or type—copy codes instantly.",
+    h1: HOWTO_RGB_HEX_H1,
+    intro:
+      "Use live RGB sliders or paste a hex code on the swatch. This guide explains both directions and how Free Color Picker keeps formats in sync.",
+    faq: HOWTO_RGB_HEX_FAQ,
+    howToSteps: HOWTO_RGB_HEX_STEPS,
   },
   {
     path: "/privacy",

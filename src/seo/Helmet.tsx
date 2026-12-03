@@ -48,5 +48,5 @@ export const RouteMeta: FC = () => {
   usePageMeta();
   const { pathname } = useLocation();
   const page = pageForPath(pathname || "/");
-  return page.faq.length > 0 ? <JsonLd page={page} /> : null;
+  return page.faq.length > 0 || (page.howToSteps?.length ?? 0) > 0 ? <JsonLd page={page} /> : null;
 };
